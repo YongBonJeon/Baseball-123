@@ -24,17 +24,7 @@ public class GameTest {
         assertIllegalArgument(null);
         assertIllegalArgument("12");
         assertIllegalArgument("1234");
-
-    }
-
-    @Test
-    void throwExceptionWhenInputIsNull() {
-        assertIllegalArgument(null);
-    }
-
-    @Test
-    void throwExceptionWhenInputIsUnmatched() {
-        assertIllegalArgument("12");
+        assertIllegalArgument("ss1");
     }
 
     private void assertIllegalArgument(String guessNumber) {
@@ -45,4 +35,6 @@ public class GameTest {
 
         }
     }
+
+
 }

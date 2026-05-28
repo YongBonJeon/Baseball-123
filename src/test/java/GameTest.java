@@ -1,8 +1,9 @@
-import org.assertj.core.api.Assertions.*;
-
-import org.junit.jupiter.api.Assertions;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.*;
+
 
 public class GameTest {
 
@@ -15,13 +16,33 @@ public class GameTest {
 
     @Test
     void createGame() {
-        Assertions.assertNotNull(game);
+        assertThat(game).isNotNull();
+    }
+
+    @Test
+    void throwIllegalArgumentExceptionInvalidInput() {
+        assertIllegalArgument(null);
+        assertIllegalArgument("12");
+        assertIllegalArgument("1234");
+
     }
 
     @Test
     void throwExceptionWhenInputIsNull() {
-        Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            game.guess(null);
-        });
+        assertIllegalArgument(null);
+    }
+
+    @Test
+    void throwExceptionWhenInputIsUnmatched() {
+        assertIllegalArgument("12");
+    }
+
+    private void assertIllegalArgument(String guessNumber) {
+        try {
+            game.guess(guessNumber);
+            fail("IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+
+        }
     }
 }

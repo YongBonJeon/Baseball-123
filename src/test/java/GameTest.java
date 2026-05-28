@@ -38,5 +38,17 @@ public class GameTest {
         }
     }
 
+    @Test
+    void returnSolvedResultMatchedNumber() {
+        game.question = "123";
+        GuessResult result = game.guess("123");
+
+        assertThat(result).isNotNull();
+        assertThat(result.solved).isEqualTo(true);
+        assertThat(result.strikes).isEqualTo(3);
+        assertThat(result.balls).isEqualTo(0);
+
+    }
+
 
 }

@@ -8,8 +8,13 @@ public class Game {
             return new GuessResult(true, 3, 0);
         }
 
+        int strikes = getStrikes(guessNumber);
+
+        return new GuessResult(false, strikes, 0);
+    }
+
+    private int getStrikes(String guessNumber) {
         int strikes = 0;
-        int balls = 0;
 
         for (char number : guessNumber.toCharArray()) {
             for(int i = 0 ; i < 3 ; i++) {
@@ -18,7 +23,7 @@ public class Game {
                 }
             }
         }
-        return new GuessResult(false, strikes, 0);
+        return strikes;
     }
 
     private static void assertIllegalArgument(String guessNumber) {

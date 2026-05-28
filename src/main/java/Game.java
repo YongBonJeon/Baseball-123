@@ -10,8 +10,13 @@ public class Game {
 
         int strikes = getStrikes(guessNumber);
 
-        int balls = 0;
+        int balls = getBalls(guessNumber);
 
+        return new GuessResult(false, strikes, balls);
+    }
+
+    private int getBalls(String guessNumber) {
+        int balls = 0;
 
         for (int i = 0; i < 3; i++) {
             for(int j = 0 ; j < 3 ; j++) {
@@ -22,8 +27,7 @@ public class Game {
             }
 
         }
-
-        return new GuessResult(false, strikes, balls);
+        return balls;
     }
 
     private int getStrikes(String guessNumber) {

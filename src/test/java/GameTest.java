@@ -70,5 +70,12 @@ public class GameTest {
         assertMatchedNumber(game.guess("124"), false, 2, 0);
     }
 
+    @Test
+    void testQuestion_123_Guess_132() {
+        generateQuestion("123");
+
+        assertMatchedNumber(game.guess("132"), false, 1, 2);
+    }
+
 
 }

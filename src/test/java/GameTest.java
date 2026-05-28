@@ -63,5 +63,12 @@ public class GameTest {
         assertThat(result.getBalls()).isEqualTo(balls);
     }
 
+    @Test
+    void testQuestion_123_Guess_124() {
+        generateQuestion("123");
+
+        assertMatchedNumber(game.guess("124"), false, 2, 0);
+    }
+
 
 }

@@ -25,6 +25,8 @@ public class GameTest {
         assertIllegalArgument("12");
         assertIllegalArgument("1234");
         assertIllegalArgument("ss1");
+        assertIllegalArgument("121");
+
     }
 
     private void assertIllegalArgument(String guessNumber) {
